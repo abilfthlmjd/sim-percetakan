@@ -1,0 +1,6 @@
+{
+  "name": "KANAN COPYING & PRINTING",
+  "description": "Sistem Informasi Manajemen Percetakan & Fotokopi KANAN COPYING & PRINTING untuk mengelola order, pembayaran, antrean produksi, dan laporan keuangan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
