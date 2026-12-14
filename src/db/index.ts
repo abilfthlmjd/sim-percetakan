@@ -48,36 +48,15 @@ function readCreateTableStatements(): string[] {
  */
 export async function initDatabase(): Promise<void> {
   try {
-    const admin = await mysql.createConnection({
-      host: config.host,
-      port: config.port,
-      user: config.user,
-      password: config.password,
-    });
-    try {
-      await admin.query(
-        `CREATE DATABASE IF NOT EXISTS \`${config.database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
-      );
-      // File desain hingga 20 MB disimpan di kolom LONGBLOB: naikkan batas paket jika diizinkan.
-      try {
-        await admin.query('SET GLOBAL max_allowed_packet = 67108864');
-      } catch {
-        console.warn(
-          'Peringatan: tidak dapat mengubah max_allowed_packet. Atur max_allowed_packet=64M di my.ini XAMPP agar unggah file desain 20 MB berhasil.'
-        );
-      }
-    } finally {
-      await admin.end();
-    }
+    const statements = readCreateTableStatements();
 
-    for (const statement of readCreateTableStatements()) {
+    for (const statement of statements) {
       await pool.query(statement);
     }
+
+    console.log('Database berhasil disiapkan.');
   } catch (error) {
-    throw new Error(
-      `Tidak dapat terhubung ke MySQL (${config.host}:${config.port}, database "${config.database}"). ` +
-        'Pastikan modul MySQL pada XAMPP sudah Start dan isi file .env sudah benar.',
-      { cause: error }
-    );
+    console.error('Gagal menyiapkan database:', error);
+    throw error;
   }
 }
