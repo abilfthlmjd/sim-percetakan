@@ -9,6 +9,14 @@ import * as schema from './schema.ts';
  * Atur melalui file .env: DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD.
  * Default XAMPP: host 127.0.0.1, port 3306, user root, tanpa password.
  */
+console.log('[DB ENV CHECK]', {
+  DB_HOST: process.env.DB_HOST ?? '(KOSONG)',
+  DB_PORT: process.env.DB_PORT ?? '(KOSONG)',
+  DB_USER: process.env.DB_USER ?? '(KOSONG)',
+  DB_NAME: process.env.DB_NAME ?? '(KOSONG)',
+  DB_PASSWORD_SET: Boolean(process.env.DB_PASSWORD),
+});
+
 const config = {
   host: process.env.DB_HOST || '127.0.0.1',
   port: Number(process.env.DB_PORT) || 3306,
